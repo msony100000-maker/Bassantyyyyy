@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى بسنت 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --deep-red: #d4145a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: #fff5f5;
+            scroll-behavior: smooth;
+        }
+
+        #password-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            transition: 1s;
+        }
+
+        .pass-box {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            width: 85%;
+            max-width: 350px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.1);
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            border-radius: 15px;
+            border: 2px solid var(--primary-pink);
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            border-radius: 15px;
+            border: none;
+            background: var(--deep-red);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #gift-scene {
+            display: none;
+            height: 100vh;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .gift-box-container {
+            font-size: 100px;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,100% {transform: translateY(0);}
+            50% {transform: translateY(-20px);}
+        }
+
+        .aya-photo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 6px solid white;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: .8s;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+            display: none;
+            z-index: 1000;
+        }
+
+        .scrolled-photo {
+            top: 10px !important;
+            width: 130px !important;
+            height: 130px !important;
+            transform: translate(-50%, 0) scale(1) !important;
+        }
+
+        #main-content {
+            display: none;
+            padding-top: 80vh;
+        }
+
+        .letter {
+            background: white;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,.08);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s;
+        }
+
+        .letter.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            color: var(--deep-red);
+        }
+    </style>
+</head>
+<body>
+
+<audio id="loveSong" preload="auto"></audio>
+
+<div id="password-screen">
+    <div class="pass-box">
+        <h2>أهلاً يا بسنت 🌸</h2>
+        <p>password hint: your birthday 😉</p>
+        <input type="password" id="passInput" placeholder="Enter Password">
+        <br>
+        <button onclick="checkPass()">افتحي</button>
+    </div>
+</div>
+
+<div id="gift-scene">
+    <div class="gift-box-container" id="box" onclick="openGift()">🎁</div>
+    <p>دوسي على الهدية يا بسنت ✨</p>
+    <img src="rose.jpg" id="ayaPhoto" class="aya-photo">
+</div>
+
+<div id="main-content">
+
+    <div class="letter">
+        <h1>إلى بسنت 🌸</h1>
+        <p>
+            بسنتي  
+            انتي مش مجرد شخص عادي في حياتي  
+            انتي حد غالي عليا بجد  
+            ووجودك بيفرق حتى من غير ما تعملي حاجة  
+            كفاية إنك موجودة
+        </p>
+    </div>
+
+    <div class="letter">
+        <p>
+            بحبك وبعزك  
+            والكلمتين دول طالعين من مكان صافي  
+            مش ضغط ولا مجاملة  
+            بس إحساس حقيقي ناحية شخص له مكانة خاصة عندي
+        </p>
+    </div>
+
+    <div class="letter">
+        <p>
+            انتي من الناس اللي العِشرة معاهم مريحة  
+            والقعدة معاهم بتعدي بسرعة  
+            وضِحكتك بتظبط اليوم كله  
+            وده مش قليل خالص
+        </p>
+    </div>
+
+    <div class="letter">
+        <p>
+            يمكن ما بعرفش أتكلم كتير  
+            بس اللي جوايا أكتر من اللي بيطلع  
+            وانتي واحدة من الحاجات اللي نفسي تفضل موجودة في حياتي دايمًا
+        </p>
+    </div>
+
+    <div class="letter">
+        <p>
+            يارب نكمل سوا  
+            نضحك أكتر  
+            ونشارك تفاصيل أكتر  
+            ونفضل قريبين من غير ما نتوه من بعض
+        </p>
+    </div>
+
+    <div class="letter">
+        <p>
+            كل سنة وانتي طيبة يا بسنت 🤍  
+            بمناسبة السنة الجديدة  
+            وبمناسبة سنتك الجديدة انتي كمان  
+            يارب الأيام اللي جاية تحققلك كل اللي نفسك فيه  
+            وتكوني دايمًا مبسوطة ومرضيّة  
+            ونكمل سوا على طول 💘  
+            <br><br>
+            Stay with me in 2026 ❤️
+        </p>
+    </div>
+
+</div>
+
+<script>
+const playlist = [
+    'abyusif.mp3'
+];
+
+let currentSongIndex = 0;
+const audioPlayer = document.getElementById('loveSong');
+
+function playNextSong() {
+    audioPlayer.src = playlist[currentSongIndex];
+    audioPlayer.play();
+}
+
+function checkPass() {
+    if (document.getElementById("passInput").value === "211998") {
+        document.getElementById("password-screen").style.opacity = 0;
+        setTimeout(() => {
+            document.getElementById("password-screen").style.display = "none";
+            document.getElementById("gift-scene").style.display = "flex";
+        }, 1000);
+    } else {
+        alert("غلط 😉");
+    }
+}
+
+function openGift() {
+    playNextSong();
+
+    document.getElementById("box").style.display = "none";
+    const photo = document.getElementById("ayaPhoto");
+    photo.style.display = "block";
+
+    setTimeout(() => {
+        photo.style.transform = "translate(-50%, -50%) scale(1)";
+        document.getElementById("main-content").style.display = "block";
+        setupScroll();
+    }, 200);
+}
+
+function setupScroll() {
+    const photo = document.getElementById("ayaPhoto");
+    const letters = document.querySelectorAll(".letter");
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+            photo.classList.add("scrolled-photo");
+        } else {
+            photo.classList.remove("scrolled-photo");
+        }
+
+        letters.forEach(l => {
+            if (l.getBoundingClientRect().top < window.innerHeight - 100) {
+                l.classList.add("show");
+            }
+        });
+    });
+}
+</script>
+
+</body>
+</html>
